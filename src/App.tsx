@@ -432,8 +432,6 @@ const speakerNotes = [
 export default function App() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [showNotes, setShowNotes] = useState(false);
-  const [practiceMode, setPracticeMode] = useState(false);
 
   const nextSlide = useCallback(() => {
     setCurrentSlide((prev) => Math.min(prev + 1, slides.length - 1));
@@ -467,40 +465,13 @@ export default function App() {
   const CurrentSlideComponent = slides[currentSlide];
 
   return (
-    <div className={`min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4 sm:p-8 font-sans transition-all duration-500 ${practiceMode ? 'max-w-none' : ''}`}>
+    <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4 sm:p-8 font-sans transition-all duration-500">
       
       {/* Presentation Container */}
-      <div className={`transition-all duration-500 bg-white rounded-2xl shadow-2xl overflow-hidden relative border border-slate-700 ${practiceMode ? 'w-full max-w-7xl flex h-[80vh]' : 'w-full max-w-6xl aspect-video flex flex-col'}`}>
+      <div className="transition-all duration-500 bg-white rounded-2xl shadow-2xl overflow-hidden relative border border-slate-700 w-full max-w-6xl aspect-video flex flex-col">
         
-        {/* Practice Mode Sidebar (Left) */}
-        <AnimatePresence>
-          {practiceMode && (
-            <motion.div 
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -50 }}
-              className="w-[40%] bg-blue-900 text-white p-10 flex flex-col overflow-hidden shadow-2xl z-20 border-r border-blue-400/30"
-            >
-              <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-blue-300">Practice Script</h3>
-                <button onClick={() => setPracticeMode(false)} className="text-blue-300 hover:text-white transition-colors">
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="flex-grow overflow-y-auto pr-2 custom-scrollbar">
-                <p className="text-xl font-medium leading-relaxed text-blue-50">
-                  {speakerNotes[currentSlide]}
-                </p>
-              </div>
-              <div className="mt-6 pt-6 border-t border-blue-400/20 text-blue-300 text-xs italic">
-                Focus on the flow and the 7 steps of selling.
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-
-        {/* Slide Content (Right) */}
-        <div className={`${practiceMode ? 'w-[60%]' : 'w-full'} h-full relative overflow-hidden`}>
+        {/* Slide Content */}
+        <div className="w-full h-full relative overflow-hidden">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentSlide}
@@ -522,22 +493,6 @@ export default function App() {
           <span className="text-sm font-medium bg-slate-900 px-4 py-2 rounded-lg border border-slate-700">
             Slide {currentSlide + 1} of {slides.length}
           </span>
-          <button 
-            onClick={() => setShowNotes(!showNotes)}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${showNotes ? 'bg-blue-600 hover:bg-blue-700' : 'bg-slate-700 hover:bg-slate-600'}`}
-            title="Toggle Speaker Notes"
-          >
-            <MessageSquare className="w-5 h-5" />
-            <span className="text-sm font-medium">Notes</span>
-          </button>
-          <button 
-            onClick={() => setPracticeMode(!practiceMode)}
-            className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${practiceMode ? 'bg-orange-600 hover:bg-orange-700' : 'bg-slate-700 hover:bg-slate-600'}`}
-            title="Toggle Practice Mode"
-          >
-            <Smartphone className="w-5 h-5" />
-            <span className="text-sm font-medium">Practice Mode</span>
-          </button>
         </div>
         
         <div className="flex items-center space-x-4">
@@ -567,23 +522,6 @@ export default function App() {
           </button>
         </div>
       </div>
-
-      {/* Speaker Notes Panel */}
-      <AnimatePresence>
-        {showNotes && (
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            className="w-full max-w-6xl mt-6 bg-white rounded-xl shadow-lg p-6 border border-slate-200"
-          >
-            <h3 className="text-sm font-bold text-slate-400 uppercase tracking-wider mb-2">Speaker Notes</h3>
-            <p className="text-lg text-slate-700 leading-relaxed">
-              {speakerNotes[currentSlide]}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Instructions */}
       <div className="mt-8 text-slate-400 text-sm flex items-center space-x-4">
